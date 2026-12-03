@@ -12,7 +12,7 @@
 	"type": "commonjs",
 	"devDependencies": {
 		"typescript": "~6.0.3",
-		"vitest": "^5.1.0"
+		"vitest": "^5.1.2"
 	},
 	"packageManager": "pnpm@12.25.1",
 	"devEngines": {
