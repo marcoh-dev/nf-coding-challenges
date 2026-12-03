@@ -6,7 +6,7 @@
 		"undo-redo": "vite src --open /undo-redo.html"
 	},
 	"devDependencies": {
-		"@types/node": "^24.19.2",
+		"@types/node": "^26.6.11",
 		"tsx": "^4.23.15",
 		"vite": "^8.3.7"
 	},
