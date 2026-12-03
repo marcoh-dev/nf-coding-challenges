@@ -2,18 +2,18 @@
 	"name": "nodemon-and-tsx",
 	"private": true,
 	"devDependencies": {
-		"@types/node": "^24.19.2",
+		"@types/node": "^26.6.11",
 		"nodemon": "^3.1.14",
-		"tsx": "^4.23.1"
+		"tsx": "^4.23.15"
 	},
 	"scripts": {
 		"dev": "nodemon"
 	},
-	"packageManager": "pnpm@12.18.0",
+	"packageManager": "pnpm@12.25.1",
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "^12.18.0",
+			"version": "^12.25.1",
 			"onFail": "download"
 		}
 	}
