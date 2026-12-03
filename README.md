@@ -74,3 +74,7 @@ Challenges and side projects from the neuefische bootcamps, one folder per cours
 
 - [`music-app`](side-projects/music-app): an album collection with previews from the Deezer API
 - [`react-native-styling-comparison`](side-projects/react-native-styling-comparison): the same Expo screen styled with StyleSheet, NativeWind, styled-components and Tamagui
+
+## Updating pnpm
+
+Every project pins its own pnpm version. To move all of them to a new one, run `scripts/set-pnpm.sh <version>` (for example `scripts/set-pnpm.sh 12.27.0`) from anywhere in the repo, then commit the changed `package.json` and `pnpm-lock.yaml` files.
