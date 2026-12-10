@@ -38,7 +38,8 @@
 			],
 			"expo-image",
 			"expo-router",
-			"expo-sqlite"
+			"expo-sqlite",
+			"expo-status-bar"
 		],
 		"experiments": {
 			"typedRoutes": true,
