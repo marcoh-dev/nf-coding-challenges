@@ -4,8 +4,8 @@
 	"description": "",
 	"main": "index.js",
 	"scripts": {
-		"db:seed": "sqlite3 db/blog.db < db/blog.db.sql",
-		"dev": "nodemon",
+		"db:seed": "tsx src/db/seed.ts",
+		"dev": "tsx watch src/app.ts",
 		"start": "tsx src/app.ts",
 		"typecheck": "tsc --noEmit"
 	},
@@ -16,26 +16,23 @@
 	"dependencies": {
 		"express": "^5.3.0",
 		"nunjucks": "^3.2.4",
-		"sanitize-html": "^2.18.2",
-		"sqlite": "^5.1.1",
-		"sqlite3": "^6.0.1"
+		"sanitize-html": "^2.18.2"
 	},
 	"devDependencies": {
 		"@types/express": "^5.0.6",
 		"@types/node": "^26.6.11",
 		"@types/nunjucks": "^3.2.6",
 		"@types/sanitize-html": "^2.16.2",
-		"nodemon": "^3.1.14",
-		"prettier": "^3.10.1",
+		"prettier": "^3.10.2",
 		"prettier-plugin-jinja-template": "^2.2.0",
 		"tsx": "^4.23.15",
 		"typescript": "~6.0.3"
 	},
-	"packageManager": "pnpm@12.26.0",
+	"packageManager": "pnpm@12.28.0",
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "^12.26.0",
+			"version": "^12.28.0",
 			"onFail": "download"
 		}
 	}

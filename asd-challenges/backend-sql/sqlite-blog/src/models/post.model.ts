@@ -4,7 +4,7 @@ import { slugify } from "../utils/slugify";
 import { postsFilePath } from "../config/constants";
 
 // model function
-import { getDB } from "../db/database";
+import { queryAll, queryOne } from "../db/database";
 import { IBlogEntry } from "./types";
 
 export function loadPosts(): IPost[] {
@@ -42,11 +42,9 @@ export function writePosts(posts: IPost[]): void {
 }
 
 export async function getAllBlogEntries(): Promise<IBlogEntry[]> {
-	const db = getDB();
-	return await db.all<IBlogEntry[]>("SELECT * FROM blog_entries");
+	return queryAll<IBlogEntry>("SELECT * FROM blog_entries");
 }
 
 export async function getBlogEntryById(id: number): Promise<IBlogEntry | undefined> {
-	const db = getDB();
-	return await db.get<IBlogEntry>("SELECT * FROM blog_entries WHERE id = ?", [id]);
+	return queryOne<IBlogEntry>("SELECT * FROM blog_entries WHERE id = @id", { "@id": id });
 }

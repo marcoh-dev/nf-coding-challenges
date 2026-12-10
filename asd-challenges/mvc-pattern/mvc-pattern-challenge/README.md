@@ -4,6 +4,6 @@
 
 ### Scripts
 
-- `pnpm dev` — run with `nodemon` and auto-restart on watched file changes.
+- `pnpm dev` — run with `tsx watch` and restart when a source file changes.
 - `pnpm start` — run app directly with `tsx`.
 - `pnpm typecheck` — run TypeScript checks (`tsc --noEmit`).

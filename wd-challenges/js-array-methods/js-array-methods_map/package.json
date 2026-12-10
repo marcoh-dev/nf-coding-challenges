@@ -8,7 +8,7 @@
 		"@vitest/eslint-plugin": "^1.6.28",
 		"eslint": "^9.39.5",
 		"globals": "^17.15.0",
-		"vite": "^8.4.0",
+		"vite": "^8.4.2",
 		"vitest": "^5.1.2"
 	},
 	"scripts": {
@@ -20,11 +20,11 @@
 	"nf": {
 		"template": "js"
 	},
-	"packageManager": "pnpm@12.26.0",
+	"packageManager": "pnpm@12.28.0",
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "^12.26.0",
+			"version": "^12.28.0",
 			"onFail": "download"
 		}
 	}
