@@ -1,18 +1,17 @@
-import { open, Database } from "sqlite";
-import sqlite3 from "sqlite3";
+import { DatabaseSync } from "node:sqlite";
+import type { SQLInputValue, StatementResultingChanges } from "node:sqlite";
 import path from "path";
 
 const DB_FILE = path.join(process.cwd(), "db", "blog.db");
 
-let db: Database | null = null;
+type TParams = Record<string, SQLInputValue>;
 
-export async function connectDB(): Promise<Database> {
-	db = await open({
-		filename: DB_FILE,
-		driver: sqlite3.Database,
-	});
+let db: DatabaseSync | null = null;
 
-	await db.run(`
+export function connectDB(): DatabaseSync {
+	db = new DatabaseSync(DB_FILE);
+
+	db.exec(`
     CREATE TABLE IF NOT EXISTS blog_entries (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       title TEXT NOT NULL,
@@ -27,16 +26,28 @@ export async function connectDB(): Promise<Database> {
 	return db;
 }
 
-export function getDB(): Database {
+function getDB(): DatabaseSync {
 	if (!db) {
 		throw new Error("Database not connected. Call connectDB() first.");
 	}
 	return db;
 }
 
-export async function closeDB(): Promise<void> {
+export function queryOne<T>(sql: string, params: TParams = {}): T | undefined {
+	return getDB().prepare(sql).get(params) as T | undefined;
+}
+
+export function queryAll<T>(sql: string, params: TParams = {}): T[] {
+	return getDB().prepare(sql).all(params) as T[];
+}
+
+export function execute(sql: string, params: TParams = {}): StatementResultingChanges {
+	return getDB().prepare(sql).run(params);
+}
+
+export function closeDB(): void {
 	if (db) {
-		await db.close();
+		db.close();
 		db = null;
 	}
 }

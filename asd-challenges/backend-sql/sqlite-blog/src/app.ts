@@ -6,7 +6,7 @@ import { connectDB, closeDB } from "./db/database";
 
 const app = express();
 
-await connectDB();
+connectDB();
 
 nunjucks.configure(viewsDir, { autoescape: true, express: app });
 app.use(express.static(publicDir));
@@ -17,14 +17,14 @@ app.listen(port, () => {
 	console.log(`Server running at http://localhost:${port}`);
 });
 
-process.on("SIGINT", async () => {
+process.on("SIGINT", () => {
 	console.log("SIGINT received. Closing database connection...");
-	await closeDB();
+	closeDB();
 	process.exit(0);
 });
 
-process.on("SIGTERM", async () => {
+process.on("SIGTERM", () => {
 	console.log("SIGTERM received. Closing database connection...");
-	await closeDB();
+	closeDB();
 	process.exit(0);
 });

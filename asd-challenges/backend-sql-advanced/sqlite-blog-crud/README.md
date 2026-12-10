@@ -9,4 +9,4 @@ Builds on [SQLite Blog](../../backend-sql/sqlite-blog/README.md).
 - `pnpm dev` — run with `nodemon` and auto-restart on watched file changes.
 - `pnpm start` — run app directly with `tsx`.
 - `pnpm typecheck` — run TypeScript checks (`tsc --noEmit`).
-- `pnpm db:seed` — fill the `blog_entries` table from `db/blog.db.sql` (start the server once first, it creates the table).
+- `pnpm db:seed` — fill the `blog_entries` table from `db/blog.db.sql`.
